@@ -10,9 +10,15 @@ This repo is the **user guide and best practices**: how to use the studio, and h
 
 ## Why there's no code here
 
-This repo is on purpose just the guide. Many people trying to learn how language models are built get stuck in
-scripts, dependencies and training code before they train anything. LowBit Studio puts all of that behind a browser
-wizard, and this repo does the same: no code, just what you need to train, test and improve your own models.
+This repository is intentionally documentation-only.
+
+Many people who want to learn how language models are built get stuck dealing with scripts, dependencies and training code before they ever train their first model.
+
+LowBit Studio puts that complexity behind a simple browser-based wizard, and this repository follows the same philosophy: no complicated setup, just everything you need to build, train, test and improve your own language models.
+
+The Studio is distributed as a ready-to-run Docker image, allowing you to focus on learning, experimentation and model development rather than managing the underlying software.
+
+The goal is simplicity, not limitation.
 
 The studio itself comes ready to run from Docker Hub
 ([`emmaylots/lowbit-studio`](https://hub.docker.com/r/emmaylots/lowbit-studio)). It's open source under
