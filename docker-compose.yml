@@ -1,0 +1,30 @@
+# LowBit Studio. Pick your hardware's profile, then open http://localhost:7860
+#   docker compose --profile cuda up -d     # NVIDIA GPU (needs the NVIDIA Container Toolkit)
+#   docker compose --profile cpu  up -d     # no GPU (slow: for looking around, not real training)
+# Update to the newest image:  docker compose --profile cuda pull && docker compose --profile cuda up -d
+# Everything you make (models, datasets, jobs, users) lives in ./workspace. Optional settings: copy .env.example to .env
+x-common: &common
+  restart: unless-stopped
+  ports: ["${LOWBIT_PUBLISH:-127.0.0.1:7860}:7860"]
+  volumes: ["${LOWBIT_WORKSPACE_DIR:-./workspace}:/workspace"]
+  environment:
+    HF_TOKEN: ${HF_TOKEN:-}
+    LOWBIT_TRUSTED_PROXIES: ${LOWBIT_TRUSTED_PROXIES:-127.0.0.1}
+  shm_size: 2gb
+  container_name: lowbit-studio
+
+name: lowbit-studio
+services:
+  lowbit-cuda:
+    <<: *common
+    profiles: [cuda]
+    image: emmaylots/lowbit-studio:cuda
+    deploy:
+      resources:
+        reservations:
+          devices: [{ driver: nvidia, count: all, capabilities: [gpu] }]
+
+  lowbit-cpu:
+    <<: *common
+    profiles: [cpu]
+    image: emmaylots/lowbit-studio:cpu
