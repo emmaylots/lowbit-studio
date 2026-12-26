@@ -1,4 +1,4 @@
-# LowBit Studio: the guide
+# LowBit Studio: Train Your Own LLM From Scratch on Consumer Hardware
 
 **Build, train and test your own language models from scratch, on your own GPU, in a browser. No training scripts.**
 
